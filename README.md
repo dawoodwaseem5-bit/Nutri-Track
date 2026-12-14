@@ -1,70 +1,110 @@
-# Getting Started with Create React App
+# Nutri-Track — Nutrition & Fitness Platform
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+<p align="center">
+  <img src="https://img.shields.io/badge/React-18-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React"/>
+  <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js"/>
+  <img src="https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express"/>
+  <img src="https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB"/>
+</p>
 
-## Available Scripts
+A full-stack nutrition and fitness platform that helps users understand their health numbers, explore diet plans, read health articles, and keep personal notes.
 
-In the project directory, you can run:
+> **Note:** the previous Vercel demo is offline. The project runs locally with the setup below.
 
-### `npm start`
+## Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **BMI calculator** with live category feedback
+- **Diet plans** for weight loss, weight gain, and keto
+- **Health news and articles**
+- **JWT authentication** — register and log in with hashed passwords
+- **Personal notes** — create, edit, and delete notes per user
+- **Reviews and testimonials**
+- Responsive React UI built with Bootstrap 5
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Tech Stack
 
-### `npm test`
+| Layer | Technology |
+| --- | --- |
+| Frontend | React 18, React Router 7, Bootstrap 5, Axios |
+| Backend | Node.js, Express, JWT, bcryptjs, express-validator |
+| Database | MongoDB + Mongoose |
+| Deployment | Vercel (serverless API + React build) |
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Getting Started
 
-### `npm run build`
+### 1. Backend API
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+cd api
+npm install
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Create `api/.env`:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```env
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_strong_random_secret
+PORT=5000
+FRONTEND_URL=http://localhost:3000
+```
 
-### `npm run eject`
+Run the API:
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```bash
+npm run dev
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+The API runs at [http://localhost:5000](http://localhost:5000). A health check is available at `/api`.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### 2. Frontend
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+From the project root:
 
-## Learn More
+```bash
+npm install
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Create `.env`:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```env
+REACT_APP_API_URL=http://localhost:5000
+REACT_APP_NEWS_API=your_newsapi_org_key
+```
 
-### Code Splitting
+Start the React app:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+```bash
+npm start
+```
 
-### Analyzing the Bundle Size
+Open [http://localhost:3000](http://localhost:3000).
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Project Structure
 
-### Making a Progressive Web App
+```text
+api/
+├── models/        # Mongoose models (User, Note)
+├── routes/        # auth, notes, news
+├── middleware/    # JWT authentication
+└── index.js       # Express app / serverless entry
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+src/
+├── component/     # pages and UI components
+├── context/       # notes state
+└── images/        # static assets
+```
 
-### Advanced Configuration
+## API Routes
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+| Method | Route | Description |
+| --- | --- | --- |
+| `POST` | `/api/auth/createuser` | Register a user |
+| `POST` | `/api/auth/login` | Log in and receive a JWT |
+| `POST` | `/api/auth/getuser` | Get the authenticated user |
+| `GET` | `/api/note/fetchallnotes` | Fetch all notes for the user |
+| `POST` | `/api/note/addnote` | Create a note |
+| `PUT` | `/api/note/updatenote/:id` | Update a note |
+| `DELETE` | `/api/note/deletenote/:id` | Delete a note |
+| `GET` | `/api/news` | Fetch health news |
 
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+> Note: the news feature may require a valid NewsAPI key in `REACT_APP_NEWS_API`.
