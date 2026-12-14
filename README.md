@@ -9,7 +9,7 @@
 
 A full-stack nutrition and fitness platform that helps users understand their health numbers, explore diet plans, read health articles, and keep personal notes.
 
-> **Note:** the previous Vercel demo is offline. The project runs locally with the setup below.
+> **Note:** a hosted demo is not currently available. Run the project locally with the setup below.
 
 ## Features
 
